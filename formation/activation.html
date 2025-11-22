@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activation - Formation JavaScript</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .activation-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 50px 40px;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .lock-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .activate-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .activate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .activate-btn:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .help-text {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .help-text a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .help-text a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .example-key {
+            background: #f8f9fa;
+            border: 1px dashed #ccc;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="activation-container">
+        <div class="lock-icon">🔐</div>
+        <h1>Activation de la Formation</h1>
+        <p class="subtitle">Entrez votre clé de licence pour accéder à la formation complète</p>
+
+        <form id="activationForm">
+            <div class="input-group">
+                <label for="licenseKey">Clé de Licence</label>
+                <input 
+                    type="text" 
+                    id="licenseKey" 
+                    name="licenseKey" 
+                    placeholder="XXXX-XXXX-XXXX-XXXX"
+                    maxlength="19"
+                    required
+                    autocomplete="off"
+                >
+                <div class="example-key">
+                    Format exemple : ABC1-DEF2-GHI3-JKL4
+                </div>
+            </div>
+
+            <button type="submit" class="activate-btn">
+                🚀 Activer Ma Formation
+            </button>
+        </form>
+
+        <div id="loading" class="loading">
+            <div class="loading-spinner"></div>
+            <p style="margin-top: 15px; color: #666;">Vérification en cours...</p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="help-text">
+            <p>Vous n'avez pas encore de clé de licence ?</p>
+            <a href="#" onclick="alert('Redirigez vers votre page de vente'); return false;">
+                Acheter la formation maintenant
+            </a>
+            <p style="margin-top: 15px;">
+                Besoin d'aide ? <a href="mailto:support@formation-js.com">Contactez le support</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CONFIGURATION - Base de données des licences
+        // ============================================
+        
+        // En production, ces clés seront dans une vraie base de données
+        // Pour l'instant, nous utilisons un objet JavaScript
+        const validLicenses = {
+            // Format: "CLE": {email: "...", dateAchat: "...", actif: true}
+            "ABC1-DEF2-GHI3-JKL4": {
+                email: "client1@example.com",
+                dateAchat: "2024-01-15",
+                actif: true
+            },
+            "TEST-1234-5678-DEMO": {
+                email: "demo@example.com",
+                dateAchat: "2024-01-20",
+                actif: true
+            },
+            "XYZ9-UVW8-RST7-OPQ6": {
+                email: "client2@example.com",
+                dateAchat: "2024-01-18",
+                actif: true
+            }
+        };
+
+        // ============================================
+        // GESTION DU FORMULAIRE
+        // ============================================
+        
+        const form = document.getElementById('activationForm');
+        const input = document.getElementById('licenseKey');
+        const messageDiv = document.getElementById('message');
+        const loadingDiv = document.getElementById('loading');
+
+        // Auto-formatage de la clé (ajoute les tirets automatiquement)
+        input.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+            let formattedValue = '';
+            
+            for (let i = 0; i < value.length && i < 16; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formattedValue += '-';
+                }
+                formattedValue += value[i];
+            }
+            
+            e.target.value = formattedValue;
+        });
+
+        // Soumission du formulaire
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const licenseKey = input.value.trim().toUpperCase();
+            
+            if (!licenseKey) {
+                showMessage('Veuillez entrer une clé de licence', 'error');
+                return;
+            }
+
+            // Afficher le loading
+            loadingDiv.style.display = 'block';
+            messageDiv.style.display = 'none';
+
+            // Simuler un délai de vérification (pour l'effet)
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Vérifier la licence
+            if (verifierLicence(licenseKey)) {
+                // Licence valide !
+                sauvegarderActivation(licenseKey);
+                showMessage('✅ Licence activée avec succès ! Redirection...', 'success');
+                
+                // Rediriger vers la formation après 2 secondes
+                setTimeout(() => {
+                    window.location.href = 'formation.html';
+                }, 2000);
+            } else {
+                // Licence invalide
+                showMessage('❌ Clé de licence invalide. Veuillez vérifier et réessayer.', 'error');
+                loadingDiv.style.display = 'none';
+            }
+        });
+
+        // ============================================
+        // FONCTIONS DE VÉRIFICATION
+        // ============================================
+
+        function verifierLicence(key) {
+            // Vérifier si la clé existe dans notre base
+            const license = validLicenses[key];
+            
+            if (!license) {
+                return false;
+            }
+
+            // Vérifier si la licence est active
+            if (!license.actif) {
+                showMessage('Cette licence a été désactivée. Contactez le support.', 'error');
+                return false;
+            }
+
+            return true;
+        }
+
+        function sauvegarderActivation(key) {
+            // Sauvegarder l'activation dans le localStorage
+            const activationData = {
+                licenseKey: key,
+                activatedAt: new Date().toISOString(),
+                email: validLicenses[key].email
+            };
+
+            localStorage.setItem('formationJsLicense', JSON.stringify(activationData));
+            localStorage.setItem('formationJsActivated', 'true');
+        }
+
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = 'message ' + type;
+            messageDiv.style.display = 'block';
+        }
+
+        // ============================================
+        // VÉRIFICATION AU CHARGEMENT
+        // ============================================
+
+        // Si déjà activé, rediriger automatiquement
+        window.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('formationJsActivated') === 'true') {
+                const savedLicense = JSON.parse(localStorage.getItem('formationJsLicense') || '{}');
+                
+                // Re-vérifier la validité
+                if (savedLicense.licenseKey && verifierLicence(savedLicense.licenseKey)) {
+                    showMessage('✅ Vous êtes déjà activé ! Redirection...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'formation.html';
+                    }, 1500);
+                } else {
+                    // Licence invalide, effacer l'activation
+                    localStorage.removeItem('formationJsActivated');
+                    localStorage.removeItem('formationJsLicense');
+                }
+            }
+        });
+
+        // ============================================
+        // CLÉ DE DÉMONSTRATION
+        // ============================================
+        
+        // Pour tester : cliquer 5 fois sur le logo pour remplir automatiquement
+        let clickCount = 0;
+        document.querySelector('.lock-icon').addEventListener('click', function() {
+            clickCount++;
+            if (clickCount === 5) {
+                input.value = 'TEST-1234-5678-DEMO';
+                alert('🎯 Clé de démonstration insérée ! Cliquez sur "Activer" pour tester.');
+                clickCount = 0;
+            }
+        });
+    </script>
+</body>
+</html>
